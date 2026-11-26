@@ -11,7 +11,7 @@ namespace Lokivo.Infrastructure.Identity
     {
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
-        public bool MustChangePassword { get; set; }
-
+        
+        public DateTime CreatedAt { get; set; }
     }
 }
