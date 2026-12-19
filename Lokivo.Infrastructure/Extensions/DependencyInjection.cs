@@ -1,28 +1,35 @@
 ﻿using Lokivo.Application.Abstractions;
+using Lokivo.Infrastructure.Authentication;
 using Lokivo.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Lokivo.Infrastructure.Extensions
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddInfrastructure(
+            this IServiceCollection services,
+            IConfiguration configuration)
         {
-            services.AddScoped<ILokivoDbContext>(sp =>
-            sp.GetRequiredService<LokivoDbContext>());
-            services.AddDbContext<LokivoDbContext>(ctx => ctx.UseSqlServer(configuration.GetConnectionString("LokivoCS")));
-            services.AddScoped<IIdentityService, IdentityService>();
+            // Database
+            services.AddDbContext<LokivoDbContext>(options =>
+                options.UseSqlServer(
+                    configuration.GetConnectionString("LokivoCS")));
+
+            services.AddScoped<ILokivoDbContext>(provider =>
+                provider.GetRequiredService<LokivoDbContext>());
+
+            // Identity
             services.AddIdentityConfiguration();
+            services.AddScoped<IIdentityService, IdentityService>();
+            services.AddHttpContextAccessor();
+
+            // JWT
+            services.AddJwtAuthentication(configuration);
 
             return services;
         }
-
-        
     }
 }

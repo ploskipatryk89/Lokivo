@@ -1,0 +1,22 @@
+﻿{
+  "nav.dashboard": "Pulpit",
+  "nav.properties": "Nieruchomości",
+  "nav.owners": "Właściciele",
+  "nav.tenants": "Najemcy",
+  "nav.contracts": "Umowy",
+  "nav.financials": "Rozliczenia",
+  "nav.meldungs": "Zgłoszenia",
+  "nav.repairContractors": "Wykonawcy",
+  "nav.workers": "Pracownicy",
+  "nav.settings": "Ustawienia",
+
+  "nav.uiTexts": "Zarządzanie treścią",
+  "nav.users": "Użytkownicy",
+  "nav.organizations" : "Organizacje"
+
+
+
+
+
+
+}

@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Users\Queries\" />
+    <Folder Include="Features\PropertyOwners\Queries\" />
   </ItemGroup>
 
 </Project>

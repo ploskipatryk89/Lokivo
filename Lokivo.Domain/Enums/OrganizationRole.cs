@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -9,7 +9,7 @@ namespace Lokivo.Domain.Enums
         Administrator = 1,
         Employee = 2,
         Tenant = 3,
-        MainTenance = 4,
+        Maintenance = 4,
         PropertyOwner = 5
     }
 }

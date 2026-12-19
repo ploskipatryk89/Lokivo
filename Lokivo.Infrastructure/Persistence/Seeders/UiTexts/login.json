@@ -1,0 +1,21 @@
+﻿{
+  "login.sidebar.title": "Najem",
+  "login.sidebar.subtitle": "pod kontrolą",
+  "login.sidebar.description": "Twoje nieruchomości, najemcy i rozliczenia w jednym miejscu",
+  "login.sidebar.footer": "Lokivo • Zarządzanie najmem",
+
+  "login.redirectText": "Nie masz konta?",
+  "login.redirectLinkText": "Zarejestruj się",
+
+  "login.heading": "Dobrze cię widzieć",
+  "login.subtitle": "Zaloguj się do swojego konta Lokivo",
+  "login.emailLabel": "Adres e-mail",
+  "login.emailLabelPlaceholder": "Wpisz email",
+  "login.passwordLabel": "Hasło",
+  "login.forgotPassword": "Nie pamiętasz hasła?",
+
+  "login.authButtonLoading": "Logowanie",
+  "login.authButton": "Zaloguj się ->",
+  "login.footerText": "Bezpieczny dostęp do swojego najmu"
+
+}

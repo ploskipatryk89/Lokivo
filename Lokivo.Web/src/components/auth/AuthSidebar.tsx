@@ -27,7 +27,7 @@ export function AuthSidebar({
         </div>
 
         <div className="relative z-10 ">
-            <h1 className="text-6xl font-bold tracking-tight">
+            <h1 className="min-[1800px]:text-9xl text-7xl font-bold tracking-tight">
                 <span className="block text-white">
                     {title}
                 </span>
@@ -37,7 +37,7 @@ export function AuthSidebar({
                 </span>
             </h1>
 
-             <p className="mt-5 mb-5 max-w-md text-xl text-white/90">
+             <p className="mt-5 mb-5 max-w-lg min-[1800px]:text-5xl text-3xl text-white/90">
                 {description}
              </p>
 

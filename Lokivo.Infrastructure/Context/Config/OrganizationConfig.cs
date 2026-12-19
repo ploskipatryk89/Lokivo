@@ -12,9 +12,7 @@ namespace Lokivo.Infrastructure.Context.Config
         public void Configure(EntityTypeBuilder<Organization> builder)
         {
             builder.ToTable("Organizations");
-            builder.Property(o => o.Name)
-                .IsRequired()
-                .HasMaxLength(100);
+  
 
             builder.Property(o => o.OrganizationType)
                 .IsRequired()
@@ -24,12 +22,7 @@ namespace Lokivo.Infrastructure.Context.Config
                 .IsRequired()
                 .HasConversion<string>();
 
-            builder.HasIndex(o => o.TaxNumber)
-                .IsUnique();
-
-            builder.Property(o => o.TaxNumber)
-                .HasMaxLength(10);
-                
+            
         }
     }
 }

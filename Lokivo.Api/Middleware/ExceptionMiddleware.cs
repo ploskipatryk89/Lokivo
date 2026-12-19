@@ -75,6 +75,20 @@ namespace Lokivo.Application.Middlewares
                 
                     break;
 
+                case ForbiddenException forbiddenException:
+                    context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
+                    response.Type = "Forbidden";
+                    response.Title = forbiddenException.Message;
+                    response.Status = StatusCodes.Status403Forbidden;
+                    break;
+
+                case UnauthorizedAccessException:
+                    context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                    response.Type = "InvalidCredentials";
+                    response.Title = "Nieprawidłowy adres e-mail lub hasło albo konto jest niedostępne.";
+                    response.Status = StatusCodes.Status401Unauthorized;
+                    break;
+
                 default:
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                     response.Type = "InternalError";

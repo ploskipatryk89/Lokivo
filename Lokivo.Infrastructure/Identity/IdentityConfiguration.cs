@@ -34,6 +34,7 @@ namespace Lokivo.Infrastructure.Identity
                 options.SignIn.RequireConfirmedEmail = true;
             })
                 .AddRoles<IdentityRole<Guid>>()
+                .AddSignInManager()
                 .AddEntityFrameworkStores<LokivoDbContext>()
                 .AddErrorDescriber<PolishIdentityErrorDescriber>();
 

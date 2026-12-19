@@ -1,6 +1,7 @@
 import { Logo } from "../ui/Logo";
 import { Link } from "react-router";
 import { SidebarNav } from "./SidebarNav";
+import { UserFooter } from "./UserFooter";
 
 type SidebarProps = {
 isOpen: boolean;
@@ -44,7 +45,7 @@ export function Sidebar({
           <SidebarNav />
         </div>
         
-       
+       <UserFooter/>
       </aside>
         </>
     )

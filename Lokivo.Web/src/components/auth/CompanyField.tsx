@@ -1,7 +1,7 @@
 import { FormField } from "../ui/FormField";
 import { BuildingComplex } from "lucide-react";
 import { ManagementModelSelect } from "./ManagementModelSelect";
-
+import { useUiTexts } from "../../context/UiTextContext";
 type CompanyData = {
   name: string;
   nip: string;
@@ -17,37 +17,39 @@ export function CompanyField({
   companyData,
   setCompanyData,
 }: CompanyFieldProps) {
+
+  const texts = useUiTexts();
   return (
     <div className="flex flex-col gap-3">
-      <h3>Dane organizacji</h3>
+      <h3>{texts["register.organizationTitle"]}</h3>
 
       <div className="grid grid-cols-2 gap-3">
         <FormField
           id="name"
-          labelText="Nazwa firmy"
+          labelText={texts["register.companyName"]}
           type="text"
           value={companyData.name}
           onChange={(e) =>
             setCompanyData({ ...companyData, name: e.target.value })
           }
-          placeholder="Twoja firma sp. z o.o."
+          placeholder={texts["register.companyNamePlaceholder"]}
           icon={<BuildingComplex />}
         />
 
         <FormField
           id="nip"
-          labelText="NIP"
+          labelText={texts["register.nip"]}
           type="text"
           value={companyData.nip}
           onChange={(e) =>
             setCompanyData({ ...companyData, nip: e.target.value })
           }
-          placeholder="Wpisz NIP"
+          placeholder={texts["register.nipPlaceholder"]}
           icon={<BuildingComplex />}
         />
       </div>
 
-      <h3>Jakimi nieruchomościami zarządzasz?</h3>
+      <h3>{texts["register.managementModelTitle"]}</h3>
 
       <ManagementModelSelect
   managementModel={companyData.managementModel}

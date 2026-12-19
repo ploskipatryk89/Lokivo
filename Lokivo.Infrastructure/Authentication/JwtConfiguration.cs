@@ -4,8 +4,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
+using System.Security.Claims;
 using System.Text;
 
 namespace Lokivo.Infrastructure.Authentication
@@ -43,6 +42,8 @@ namespace Lokivo.Infrastructure.Authentication
                 .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(jwt =>
                 {
+                    jwt.MapInboundClaims = true;
+
                     jwt.TokenValidationParameters =
                         new TokenValidationParameters
                         {
@@ -57,6 +58,9 @@ namespace Lokivo.Infrastructure.Authentication
                             IssuerSigningKey = new SymmetricSecurityKey(
                                 Encoding.UTF8.GetBytes(options.Secret)),
 
+                            NameClaimType = ClaimTypes.NameIdentifier,
+                            RoleClaimType = ClaimTypes.Role,
+
                             ClockSkew = TimeSpan.Zero
                         };
                 });
@@ -68,5 +72,4 @@ namespace Lokivo.Infrastructure.Authentication
             return services;
         }
     }
-
 }

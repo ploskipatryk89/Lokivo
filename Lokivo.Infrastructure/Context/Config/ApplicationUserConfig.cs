@@ -11,16 +11,15 @@ namespace Lokivo.Infrastructure.Context.Config
     {
         public void Configure(EntityTypeBuilder<ApplicationUser> builder)
         {
-            builder.Property(a => a.FirstName)
-                .IsRequired()
-                .HasMaxLength(100);
+           
 
-            builder.Property(a => a.LastName)
-                .IsRequired()
-                .HasMaxLength(100);
+            builder.Ignore(user => user.PersonId);
+            builder.Ignore(user => user.Person);
+            builder.HasOne(user => user.Address)
+                .WithMany()
+                .HasForeignKey("AddressId")
+                .OnDelete(DeleteBehavior.SetNull);
 
-
-            
         }
     }
 

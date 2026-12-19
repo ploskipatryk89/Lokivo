@@ -1,28 +1,54 @@
 import { type ReactNode } from "react";
 import { NavLink} from "react-router";
+import { useAuth } from "../../context/AuthContext";
 
-import { House, Houses, Users, HandCoins, ReceiptText, TriangleExclamationPoint, Settings } from "lucide-react";
-
-interface NavItem{
-    name: string;
-    path: string;
-    icon: ReactNode;
+import { House, Houses, Users, HandCoins, ReceiptText, TriangleExclamationPoint, Settings, FilePenLine, Palette, Building2, KeyRound, ContactRound, Wrench } from "lucide-react";
+import { useUiTexts } from "../../context/UiTextContext";
+interface NavItem {
+  name: string;
+  path: string;
+  icon: ReactNode;
+  roles?: string[];
+  managementModels?: string[];
 }
+
 
 const navItems: NavItem[] = [
 
-    {name: 'Pulpit' , path: '/dashboard', icon: <House/>},
-    {name: 'Lokale' , path: '/locals', icon: <Houses/>},
-    {name: 'Właściciele' , path: '/locals', icon: <Users/>},
-    {name: 'Najemcy' , path: '/tenants', icon: <Users/>},
-    {name: 'Umowy' , path: '/contracts', icon: <ReceiptText/>},
-    {name: 'Rozliczenia' , path: '/cos', icon: <HandCoins/>},
-    {name: 'Zgłoszenia' , path: '/cos', icon: <TriangleExclamationPoint/>},
-    {name: 'Wykonawcy' , path: '/cos', icon: <TriangleExclamationPoint/>},
-    {name: 'Ustawienia' , path: '/cos', icon: <Settings/>},
+    {name: "nav.dashboard" , path: '/dashboard', icon: <House/>},
+    {name: "nav.uiTexts", path: '/appSettings', icon: <Palette/>, roles: ['SystemAdmin']},
+    {name: "nav.users" , path: '/appSettings', icon: <Users/>, roles: ['SystemAdmin']},
+    {name: "nav.organizations" , path: '/appSettings', icon: <Building2/>, roles: ['SystemAdmin']},
+    {name: "nav.properties" , path: '/locals', icon: <Houses/>, roles: ['User']},
+    {name: "nav.owners" , path: '/locals', icon: <KeyRound/>, roles: ['User'], managementModels: ["OnBehalfOfOwners", "Mixed"]},
+    {name: "nav.tenants" , path: '/tenants', icon: <ContactRound/>, roles: ['User']},
+    {name: "nav.contracts" , path: '/contracts', icon: <ReceiptText/>, roles: ['User']},
+    {name: "nav.financials" , path: '/cos', icon: <HandCoins/>, roles: ['User']},
+    {name: "nav.meldungs" , path: '/cos', icon: <TriangleExclamationPoint/>, roles: ['User']},
+    {name: "nav.repairContractors" , path: '/cos', icon: <Wrench/>, roles: ['User']},
+    {name: "nav.workers" , path: '/cos', icon: <Users/>, roles: ['User'], },
+    {name: "nav.settings", path: '/cos', icon: <Settings/>, roles: ['User']},
 ]
 
 export function SidebarNav() {
+
+  const {user} = useAuth();
+  const texts = useUiTexts();
+
+  const visibleNavItems = navItems.filter((item) => {
+    const matchesRole =
+      !item.roles || item.roles.some((role) => user?.systemRoles.includes(role));
+
+    const matchingModels = item.managementModels;
+    const matchesManagementModel =
+      !matchingModels?.length ||
+      (user?.organizations.some((organization) =>
+        matchingModels.includes(organization.managementModel)
+      ) ?? false);
+
+    return matchesRole && matchesManagementModel;
+  });
+
   const baseStyles =
     "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150";
   const activeStyles =
@@ -32,7 +58,7 @@ export function SidebarNav() {
 
   return (
     <nav className="flex-1 px-3 py-4 space-y-1">
-      {navItems.map((item) => (
+      {visibleNavItems.map((item) => (
         
         <NavLink
         
@@ -45,7 +71,7 @@ export function SidebarNav() {
           <span className="flex w-5 h-5 shrink-0 [&>svg]:w-full [&>svg]:h-full">
             {item.icon}
           </span>
-          <span>{item.name}</span>
+          <span>{texts[item.name]}</span>
         </NavLink>
       ))}
     </nav>

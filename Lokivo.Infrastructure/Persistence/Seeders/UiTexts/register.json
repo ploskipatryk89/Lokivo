@@ -1,0 +1,48 @@
+﻿{
+  "register.sidebar.title": "Twój najem.",
+  "register.sidebar.subtitle": "Nowy porządek",
+  "register.sidebar.description": "Stwórz swoją przestrzeń do zarządzania nieruchomościami",
+  "register.sidebar.footer": "Lokivo • Zarządzanie najmem",
+
+  "register.redirectText": "Masz już konto?",
+  "register.redirectLinkText": "Zaloguj się",
+
+  "register.heading": "Zacznij z Lokivo",
+  "register.subtitle": "Utwórz konto i swoją organizację",
+  "register.firstNameLabell": "Imię",
+  "register.firstNameLabellPlaceholder": "Imię",
+  "register.lastNameLabel": "Nazwisko",
+  "register.lastNameLabelPlaceholder": "Nazwisko",
+  "register.emailLabel": "Adres e-mail",
+  "register.emailLabelPlaceholder": "Adres e-mail",
+  "register.passwordLabel": "Hasło",
+  "register.passwordLabelPlaceholder": "Utwórz hasło",
+  "register.repeatPassword": "Powtórz hasło",
+  "register.repeatPasswordPlaceholder": "Powtórz hasło",
+
+  "register.organizationTitle": "Dane organizacji",
+  "register.companyName": "Nazwa firmy",
+  "register.companyNamePlaceholder": "Twoja firma sp.z.o.o",
+  "register.nip": "Nip",
+  "register.nipPlaceholder": "Wpisz nip",
+  "register.managementModelTitle": "Jakimi nieruchomościami zarządzasz?",
+  "register.ownProperties": "Własmnymi",
+  "register.ownPropertiesDescription": "Moje nieruchomości",
+  "register.onBehalfOfOwners": "W imieniu właścicieli",
+  "register.onBehalfOfOwnersDescription": "Nieruchomości innych",
+  "register.mixed": "Oba warianty",
+  "register.mixedDescription": "Własne i w imieniu innych",
+
+
+  "register.privateTitle": "Osoba prywatna",
+  "register.privateDescription": "Zarządzaj swoimi nieruchomościami",
+
+  "register.companyTitle": "Firma",
+  "register.companyDescription": "Zarządzaj w ramach organizacji",
+
+  "register.authButtonLoading": "Tworzenie konta",
+
+
+  "register.authButton": "Utwórz konto ->"
+
+}

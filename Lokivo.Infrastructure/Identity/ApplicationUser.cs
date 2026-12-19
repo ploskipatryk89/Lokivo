@@ -1,4 +1,5 @@
 ﻿
+using Lokivo.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
@@ -9,9 +10,10 @@ namespace Lokivo.Infrastructure.Identity
 {
     public class ApplicationUser : IdentityUser<Guid>
     {
-        public string FirstName { get; set; } = string.Empty;
-        public string LastName { get; set; } = string.Empty;
-        
-        public DateTime CreatedAt { get; set; }
+      
+        public Address? Address { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public Guid PersonId { get; set; }
+        public Person Person { get; set; }
     }
 }

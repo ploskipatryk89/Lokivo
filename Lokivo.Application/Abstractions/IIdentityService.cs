@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Lokivo.Application.Abstractions;
 
-namespace Lokivo.Application.Abstractions
+public interface IIdentityService
 {
-    public interface IIdentityService
-    {
-       
+    Task<IdentityOperationResult> CreateUserAsync(string email, string password);
 
-        Task<IdentityOperationResult> CreateUserAsync(string FirstName, string LastName, string Email, string Password);
-    }
+    Task<IdentityOperationResult> LoginAsync(string email, string password);
+
+    Task<IList<string>> GetUserRolesAsync(Guid userId);
+
+    Task<IdentityUserDto> GetUserAsync(Guid userId);
+
+    Task<IdentityUserDto> GetCurrentUserAsync();
 }

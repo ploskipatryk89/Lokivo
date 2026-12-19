@@ -7,26 +7,16 @@ namespace Lokivo.Domain.Entities
 {
     public class Organization : BaseEntity
     {
-        public string Name { get; set; } = string.Empty;
 
         public OrganizationType OrganizationType { get; set; }
         public ManagementModel ManagementModel { get; set; }
+        public List<Lease> Leases { get; set; } = new();
+        public List<MaintenanceRequest> MaintenanceRequests { get; set; } = new();
 
+        public List<Property> Properties { get; set; } = new();
+        public List<PropertyOwner> PropertyOwners { get; set; } = new();
 
-        //Dane jesli firma
-        public string? TaxNumber
-        {
-            get => field;
-
-            set
-            {
-                if (value is not null && (value.Length != 10 || !value.All(char.IsAsciiDigit)))
-                {
-                    throw new ArgumentException("Nip musi zaiwerac dokladnie 10 cyfr");
-                }
-
-                field = value;
-            }
-        }
+        public List<Tenant> Tenants { get; set; } = new();
+        
     }
 }

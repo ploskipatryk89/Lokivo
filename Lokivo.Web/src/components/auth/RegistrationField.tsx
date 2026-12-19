@@ -1,7 +1,7 @@
 import { FormField } from "../ui/FormField";
 import { OrganizationTypeSelect } from "./OrganizationTypeSelect";
 import { UserRound, LockKeyhole, Mail } from "lucide-react";
-
+import { useUiTexts } from "../../context/UiTextContext";
 type FormData = {
   organizationType: string;
   firstName: string;
@@ -21,6 +21,8 @@ export function RegistrationField({
   formData,
   setFormData,
 }: RegistrationFieldProps) {
+
+  const texts = useUiTexts();
   return (
     <div className="flex flex-col gap-3">
       <OrganizationTypeSelect
@@ -33,26 +35,26 @@ export function RegistrationField({
       <div className="grid lg:grid-cols-2 grid-cols-1 gap-2">
         <FormField
           id="firstName"
-          labelText="Imię"
+          labelText={texts["register.firstNameLabell"]}
           type="text"
           value={formData.firstName}
           onChange={(e) =>
             setFormData({ ...formData, firstName: e.target.value })
           }
 
-          placeholder="Jan"
+          placeholder={texts["register.firstNameLabellPlaceholder"]}
           icon = {<UserRound/>}
         />
 
         <FormField
           id="lastName"
-          labelText="Nazwisko"
+          labelText={texts["register.lastNameLabel"]}
           type="text"
           value={formData.lastName}
           onChange={(e) =>
             setFormData({ ...formData, lastName: e.target.value })
           }
-          placeholder="Kowalski"
+          placeholder={texts["register.lastNameLabelPlaceholder"]}
           icon = {<UserRound/>}
 
         />
@@ -62,13 +64,13 @@ export function RegistrationField({
        <div className="grid grid-cols-1">
           <FormField
           id="email"
-          labelText="Adres e-mail"
+          labelText={texts["register.emailLabel"]}
           type="email"
           value={formData.email}
           onChange={(e) =>
             setFormData({...formData, email: e.target.value})
           }
-          placeholder="jan@twojafirma.pl"
+          placeholder={texts["register.emailLabelPlaceholder"]}
           icon = {<Mail/>}
           />
         </div>
@@ -76,13 +78,13 @@ export function RegistrationField({
         <div className="grid lg:grid-cols-2 grid-cols-1 gap-2">
           <FormField
           id="password"
-          labelText="Hasło"
+          labelText={texts["register.passwordLabel"]}
           type="password"
           value={formData.password}
           onChange={(e) => 
             setFormData({...formData, password: e.target.value})
           }
-          placeholder="Utwórz hasło"
+          placeholder={texts["register.passwordLabelPlaceholder"]}
           icon = {<LockKeyhole/>}
           />
 
@@ -97,7 +99,7 @@ export function RegistrationField({
               confirmPassword: e.target.value,
             })
           }
-          placeholder="Powtórz hasło"
+          placeholder={texts["register.repeatPasswordPlaceholder"]}
         />
 
         </div>

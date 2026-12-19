@@ -1,5 +1,5 @@
 import { SelectableCard } from "./SelectableCard";
-
+import { useUiTexts } from "../../context/UiTextContext";
 type ManagementModelSelectProps = {
   managementModel: string;
   setManagementModel: (value: string) => void;
@@ -9,11 +9,13 @@ export function ManagementModelSelect({
   managementModel,
   setManagementModel,
 }: ManagementModelSelectProps) {
+
+  const texts = useUiTexts();
   return (
     <div className="grid grid-cols-3 gap-3">
       <SelectableCard
-        title="Własnymi"
-        description="Moje nieruchomości"
+        title={texts["register.ownProperties"]}
+        description={texts["register.ownPropertiesDescription"]}
         value="ownProperties"
         name="managementModel"
         variant="radio"
@@ -22,8 +24,8 @@ export function ManagementModelSelect({
       />
 
       <SelectableCard
-        title="W imieniu właścicieli"
-        description="Nieruchomości innych"
+        title={texts["register.onBehalfOfOwners"]}
+        description={texts["register.onBehalfOfOwnersDescription"]}
         value="onBehalfOfOwners"
         name="managementModel"
         variant="radio"
@@ -32,8 +34,8 @@ export function ManagementModelSelect({
       />
 
       <SelectableCard
-        title="Oba warianty"
-        description="Własne i w imieniu innych"
+        title={texts["register.mixed"]}
+        description={texts["register.mixedDescription"]}
         value="mixed"
         name="managementModel"
         variant="radio"

@@ -1,7 +1,7 @@
 
 import { SelectableCard } from "./SelectableCard"
 import { UserRound, BuildingComplex } from "lucide-react"
-
+import { useUiTexts } from "../../context/UiTextContext"
 
 type OrganizationTypeProps = {
     organizationType: string;
@@ -14,13 +14,13 @@ export function OrganizationTypeSelect({
     setOrganizationType,
 } : OrganizationTypeProps){
 
-    
+    const texts = useUiTexts();
 
     return(
   <div className="grid lg:grid-cols-2 grid-cols-1 gap-2">
         <SelectableCard
-        title="Osoba prywatna"
-        description="Zarządzaj swoimi nieruchomościami"
+        title={texts["register.privateTitle"]}
+        description={texts["register.privateDescription"]}
         icon={<UserRound size={24} />}
         value="private"
         name="organizationType"
@@ -30,8 +30,8 @@ export function OrganizationTypeSelect({
         />
         
          <SelectableCard
-        title="Firma"
-        description="Zarządzaj w ramach organizacji"
+        title={texts["register.companyTitle"]}
+        description={texts["register.companyDescription"]}
         icon={<BuildingComplex size={24} />}
         value="company"
         name="organizationType"
