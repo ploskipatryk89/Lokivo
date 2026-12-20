@@ -9,7 +9,6 @@ namespace Lokivo.Infrastructure.Context.Config
         public void Configure(EntityTypeBuilder<Address> builder)
         {
             builder.ToTable("Addresses");
-            builder.Property(address => address.Street).HasColumnName("StreetNumber");
         }
     }
 }

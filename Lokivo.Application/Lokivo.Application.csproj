@@ -20,8 +20,4 @@
     <ProjectReference Include="..\Lokivo.Domain\Lokivo.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\PropertyOwners\Queries\GetPropertyOwnerById\" />
-  </ItemGroup>
-
 </Project>

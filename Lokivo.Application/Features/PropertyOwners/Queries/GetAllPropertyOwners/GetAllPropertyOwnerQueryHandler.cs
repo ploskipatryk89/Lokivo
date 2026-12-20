@@ -44,10 +44,8 @@ namespace Lokivo.Application.Features.PropertyOwners.Queries.GetAllPropertyOwner
                 .AsNoTracking()
                 .Include(p => p.Properties)
                 .Include(p => p.Address)
-                .OrderBy(p => p.CreatedAt)
-                .ThenBy(p => p.Id)
-                .Where(p => p.OrganizationId == organization.Id && p.IsActive)
-                .AsQueryable();
+                .Where(p => p.OrganizationId == organization.Id && p.IsActive);
+             
 
 
             if (!string.IsNullOrWhiteSpace(request.SearchQuery))
@@ -56,7 +54,7 @@ namespace Lokivo.Application.Features.PropertyOwners.Queries.GetAllPropertyOwner
                 query = query.Where(p => p.FirstName.ToLower().Contains(search)
                 || p.LastName.ToLower().Contains(search)
                 || p.ContactEmail.ToLower().Contains(search)
-                || p.PhoneNumber.ToLower().Contains(search));
+                || (p.PhoneNumber != null && p.PhoneNumber.Contains(search)));
             }
 
             if (request.hasProperties.HasValue)
@@ -84,6 +82,8 @@ namespace Lokivo.Application.Features.PropertyOwners.Queries.GetAllPropertyOwner
 
 
             var propertyOwners = query
+                 .OrderBy(p => p.CreatedAt)
+                 .ThenBy(p => p.Id)
                 .Select(p => new PropertyOwnerListDto(
                     p.Id,
                     p.FirstName,

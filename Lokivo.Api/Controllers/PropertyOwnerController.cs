@@ -7,6 +7,7 @@ using Lokivo.Application.Features.PropertyOwners.Commands.DeletePropertyOwner;
 using Lokivo.Application.Features.PropertyOwners.Commands.UpdatePropertyOwner;
 using Lokivo.Application.Features.PropertyOwners.Dtos;
 using Lokivo.Application.Features.PropertyOwners.Queries.GetAllPropertyOwners;
+using Lokivo.Application.Features.PropertyOwners.Queries.GetPropertyOwnerById;
 
 namespace Lokivo.Api.Controllers
 {
@@ -65,6 +66,20 @@ namespace Lokivo.Api.Controllers
 
             await _mediator.Send(command);
             return NoContent();
+        }
+
+        [HttpGet("{id:guid}")]
+        [Authorize(Roles = SystemRoles.OrganizationAdmin + "," + SystemRoles.Employee)]
+        [ProducesResponseType(typeof(PropertyOwnerDetailsDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetPropertyOwnerById(Guid id, CancellationToken cancellationToken)
+        {
+            var query = new GetPropertyOwnerByIdQuery(id);
+            var result = await _mediator.Send(query, cancellationToken);
+
+            return Ok(result);
         }
 
         [HttpGet]
