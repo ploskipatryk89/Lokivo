@@ -1,7 +1,11 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Application.Common;
+using Lokivo.Application.Features.Users.Dtos;
 using Lokivo.Application.Exceptions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+
+using Lokivo.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
 namespace Lokivo.Infrastructure.Identity;
@@ -12,14 +16,39 @@ public class IdentityService : IIdentityService
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly IHttpContextAccessor _httpContextAccessor;
 
+    private readonly LokivoDbContext _db;
+
     public IdentityService(
+        LokivoDbContext db,
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
         IHttpContextAccessor httpContextAccessor)
     {
+        _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
         _httpContextAccessor = httpContextAccessor;
+    }
+
+    public async Task InitializeOrganizationAsync(Guid userId, Guid organizationId, CancellationToken ct)
+    {
+        var user = await _db.Users.SingleAsync(u => u.Id == userId && u.OrganizationId == null, ct);
+        user.OrganizationId = organizationId;
+        var roleId = await _db.Roles.Where(r => r.Name == SystemRoles.OrganizationAdmin)
+            .Select(r => r.Id).SingleAsync(ct);
+        _db.UserRoles.Add(new IdentityUserRole<Guid> { UserId = userId, RoleId = roleId });
+    }
+    public async Task<CurrentUserOrganizationDto?> GetOrganizationAsync(Guid userId, CancellationToken ct)
+    {
+        return await (from u in _db.Users
+            join link in _db.UserRoles on u.Id equals link.UserId
+            join r in _db.Roles on link.RoleId equals r.Id
+            join o in _db.Organizations on u.OrganizationId equals o.Id
+            where u.Id == userId && o.IsActive
+            select new CurrentUserOrganizationDto(o.Id,
+                o.OrganizationType == OrganizationType.Private ? "Moja przestrzeń" :
+                    _db.Companies.Where(c => c.OrganizationId == o.Id).Select(c => c.LegalName).FirstOrDefault() ?? "Firma",
+                o.OrganizationType, o.ManagementModel, r.Name!)).SingleOrDefaultAsync(ct);
     }
 
     public async Task<IdentityOperationResult> CreateUserAsync(
@@ -49,16 +78,6 @@ public class IdentityService : IIdentityService
             return new IdentityOperationResult(
                 false,
                 result.Errors.Select(error => error.Description).ToList(),
-                null);
-        }
-
-        var roleResult = await _userManager.AddToRoleAsync(user, SystemRoles.User);
-
-        if (!roleResult.Succeeded)
-        {
-            return new IdentityOperationResult(
-                false,
-                roleResult.Errors.Select(error => error.Description).ToList(),
                 null);
         }
 
@@ -97,7 +116,7 @@ public class IdentityService : IIdentityService
     public async Task<IList<string>> GetUserRolesAsync(Guid userId)
     {
         var user = await FindRequiredUserAsync(userId);
-        return await _userManager.GetRolesAsync(user);
+        return (await _userManager.GetRolesAsync(user)).ToList();
     }
 
     public async Task<IdentityUserDto> GetUserAsync(Guid userId)
@@ -138,3 +157,5 @@ public class IdentityService : IIdentityService
         return new IdentityUserDto(user.Id, email, roles.ToList());
     }
 }
+
+

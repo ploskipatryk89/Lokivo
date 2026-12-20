@@ -1,4 +1,4 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Infrastructure.Configuration;
 using Lokivo.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;

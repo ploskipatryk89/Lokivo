@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { NavLink} from "react-router";
 import { useAuth } from "../../context/AuthContext";
 
-import { House, Houses, Users, HandCoins, ReceiptText, TriangleExclamationPoint, Settings, FilePenLine, Palette, Building2, KeyRound, ContactRound, Wrench } from "lucide-react";
+import { House, Houses, Users, HandCoins, ReceiptText, TriangleExclamationPoint, Settings, Palette, Building2, KeyRound, ContactRound, Wrench } from "lucide-react";
 import { useUiTexts } from "../../context/UiTextContext";
 interface NavItem {
   name: string;
@@ -19,15 +19,15 @@ const navItems: NavItem[] = [
     {name: "nav.uiTexts", path: '/appSettings', icon: <Palette/>, roles: ['SystemAdmin']},
     {name: "nav.users" , path: '/appSettings', icon: <Users/>, roles: ['SystemAdmin']},
     {name: "nav.organizations" , path: '/appSettings', icon: <Building2/>, roles: ['SystemAdmin']},
-    {name: "nav.properties" , path: '/locals', icon: <Houses/>, roles: ['User']},
-    {name: "nav.owners" , path: '/locals', icon: <KeyRound/>, roles: ['User'], managementModels: ["OnBehalfOfOwners", "Mixed"]},
-    {name: "nav.tenants" , path: '/tenants', icon: <ContactRound/>, roles: ['User']},
-    {name: "nav.contracts" , path: '/contracts', icon: <ReceiptText/>, roles: ['User']},
-    {name: "nav.financials" , path: '/cos', icon: <HandCoins/>, roles: ['User']},
-    {name: "nav.meldungs" , path: '/cos', icon: <TriangleExclamationPoint/>, roles: ['User']},
-    {name: "nav.repairContractors" , path: '/cos', icon: <Wrench/>, roles: ['User']},
-    {name: "nav.workers" , path: '/cos', icon: <Users/>, roles: ['User'], },
-    {name: "nav.settings", path: '/cos', icon: <Settings/>, roles: ['User']},
+    {name: "nav.properties" , path: '/locals', icon: <Houses/>, roles: ['OrganizationAdmin', 'Employee']},
+    {name: "nav.owners" , path: '/locals', icon: <KeyRound/>, roles: ['OrganizationAdmin', 'Employee'], managementModels: ["OnBehalfOfOwners", "Mixed"]},
+    {name: "nav.tenants" , path: '/tenants', icon: <ContactRound/>, roles: ['OrganizationAdmin', 'Employee']},
+    {name: "nav.contracts" , path: '/contracts', icon: <ReceiptText/>, roles: ['OrganizationAdmin', 'Employee']},
+    {name: "nav.financials" , path: '/cos', icon: <HandCoins/>, roles: ['OrganizationAdmin', 'Employee']},
+    {name: "nav.meldungs" , path: '/cos', icon: <TriangleExclamationPoint/>, roles: ['OrganizationAdmin', 'Employee', 'Maintenance']},
+    {name: "nav.repairContractors" , path: '/cos', icon: <Wrench/>, roles: ['OrganizationAdmin', 'Employee']},
+    {name: "nav.workers" , path: '/cos', icon: <Users/>, roles: ['OrganizationAdmin', 'Employee'], },
+    {name: "nav.settings", path: '/cos', icon: <Settings/>, roles: ['OrganizationAdmin', 'Employee']},
 ]
 
 export function SidebarNav() {

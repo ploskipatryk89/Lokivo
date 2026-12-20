@@ -1,4 +1,4 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Domain.Entities;
 using Lokivo.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -16,7 +16,6 @@ public class LokivoDbContext
 
     public DbSet<Organization> Organizations => Set<Organization>();
 
-    public DbSet<OrganizationMembership> OrganizationMemberships => Set<OrganizationMembership>();
     public DbSet<UiText> UiTexts => Set<UiText>();
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<PropertyOwner> PropertyOwners => Set<PropertyOwner>();
@@ -57,6 +56,9 @@ public class LokivoDbContext
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.Entity<ApplicationUser>().HasOne(u => u.Organization).WithMany()
+            .HasForeignKey(u => u.OrganizationId).OnDelete(DeleteBehavior.Restrict);
         builder.ApplyConfigurationsFromAssembly(typeof(LokivoDbContext).Assembly);
     }
 }
+

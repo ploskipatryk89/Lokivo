@@ -3,15 +3,19 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Lokivo.Application.Features.PropertyOwners.Commands
+namespace Lokivo.Application.Features.PropertyOwners.Commands.UpdatePropertyOwner
 {
-    public class CreatePropertyOwnerCommandValidator : AbstractValidator<CreatePropertyOwnerCommand>
+    public class UpdatePropertyOwnerCommandValidator : AbstractValidator<UpdatePropertyOwnerCommand>
     {
-        public CreatePropertyOwnerCommandValidator()
+        public UpdatePropertyOwnerCommandValidator()
         {
+            RuleFor(x => x.Id)
+                .NotEmpty()
+                .WithMessage("Id klienta jest wymagane.");
+
             RuleFor(c => c.FirstName)
-                .NotEmpty().WithMessage("Imie jest wymagane")
-                .MaximumLength(100).WithMessage("Maksymalna długość znaków to 100");
+               .NotEmpty().WithMessage("Imie jest wymagane")
+               .MaximumLength(100).WithMessage("Maksymalna długość znaków to 100");
 
 
             RuleFor(c => c.LastName)
@@ -26,8 +30,6 @@ namespace Lokivo.Application.Features.PropertyOwners.Commands
             RuleFor(c => c.PhoneNumber)
                 .MinimumLength(9).WithMessage("Minimalna dugość to 9 znaków")
                 .MaximumLength(100).WithMessage("Maksymalna długość znaków to 100");
-
-            
         }
     }
 }

@@ -89,7 +89,14 @@ namespace Lokivo.Application.Middlewares
                     response.Status = StatusCodes.Status401Unauthorized;
                     break;
 
-                default:
+                case NotFoundException notFoundException:
+                    context.Response.StatusCode = StatusCodes.Status404NotFound;
+                    response.Type = "NotFound";
+                    response.Title = notFoundException.Message;
+                    response.Status = StatusCodes.Status404NotFound;
+                    break;
+
+                    default:
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                     response.Type = "InternalError";
                     response.Title = _environment.IsDevelopment()

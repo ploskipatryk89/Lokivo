@@ -64,15 +64,8 @@ public class RegisterUserAndOrganizationCommandHandler
                 : request.model
         };
 
-        var membership = new OrganizationMembership
-        {
-            UserId = userId,
-            Organization = organization,
-            Role = OrganizationRole.Administrator
-        };
-
         _context.Organizations.Add(organization);
-        _context.OrganizationMemberships.Add(membership);
+        await _identityService.InitializeOrganizationAsync(userId, organization.Id, cancellationToken);
 
         if (isPrivate)
         {

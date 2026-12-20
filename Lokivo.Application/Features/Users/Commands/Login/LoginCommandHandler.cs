@@ -1,4 +1,4 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Application.Features.Users.Dtos;
 using Lokivo.Domain.Enums;
 using MediatR;
@@ -48,21 +48,9 @@ public class LoginCommandHandler
     .Select(x => new { x.FirstName, x.LastName })
     .SingleOrDefaultAsync(cancellationToken);
 
-        var organizations = await _context.OrganizationMemberships
-            .AsNoTracking()
-            .Where(x => x.UserId == userId)
-            .Select(x => new LoginOrganizationDto(
-                x.OrganizationId,
-                x.Organization.OrganizationType == OrganizationType.Private
-                    ? "Moja przestrzeń"
-                    : (_context.Companies
-                        .Where(company => company.OrganizationId == x.OrganizationId)
-                        .Select(company => company.LegalName)
-                        .FirstOrDefault() ?? "Firma"),
-                x.Organization.OrganizationType,
-                x.Organization.ManagementModel,
-                x.Role))
-            .ToListAsync(cancellationToken);
+        var org = await _identityService.GetOrganizationAsync(userId, cancellationToken);
+        List<LoginOrganizationDto> organizations = org is null ? [] :
+            [new(org.Id, org.Name, org.OrganizationType, org.ManagementModel, org.Role)];
 
         var accessToken = await _jwtTokenService.GenerateTokenAsync(userId);
 

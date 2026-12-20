@@ -1,4 +1,5 @@
-﻿using Lokivo.Application.Common;
+using Lokivo.Application.Common;
+using Lokivo.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,11 @@ namespace Lokivo.Infrastructure.Persistence.Seeders
             string[] roles =
             {
                 SystemRoles.SystemAdmin,
-                SystemRoles.User
+                SystemRoles.OrganizationAdmin,
+                SystemRoles.Employee,
+                SystemRoles.Tenant,
+                SystemRoles.PropertyOwner,
+                SystemRoles.Maintenance
             };
 
             foreach(var role in roles)

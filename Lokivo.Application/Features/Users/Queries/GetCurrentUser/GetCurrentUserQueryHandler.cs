@@ -1,4 +1,4 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Application.Features.Users.Dtos;
 using Lokivo.Domain.Enums;
 using MediatR;
@@ -41,31 +41,9 @@ public class GetCurrentUserQueryHandler
             firstName.Take(1).Concat(lastName.Take(1)))
             .ToUpperInvariant();
 
-        var organizations = await _context.OrganizationMemberships
-            .AsNoTracking()
-            .Where(x => x.UserId == user.Id)
-            .Select(x => new
-            {
-                x.OrganizationId,
-                Name = x.Organization.OrganizationType == OrganizationType.Private
-                    ? "Moja przestrzeń"
-                    : (_context.Companies
-                        .Where(company => company.OrganizationId == x.OrganizationId)
-                        .Select(company => company.LegalName)
-                        .FirstOrDefault() ?? "Firma"),
-                x.Organization.OrganizationType,
-                x.Organization.ManagementModel,
-                x.Role
-            })
-            .OrderBy(x => x.Name)
-            .ThenBy(x => x.OrganizationId)
-            .Select(x => new CurrentUserOrganizationDto(
-                x.OrganizationId,
-                x.Name,
-                x.OrganizationType,
-                x.ManagementModel,
-                x.Role))
-            .ToListAsync(cancellationToken);
+        var org = await _identityService.GetOrganizationAsync(user.Id, cancellationToken);
+        List<CurrentUserOrganizationDto> organizations = org is null ? [] :
+            [org];
 
         return new CurrentUserResponseDto(
             user.Id.ToString(),

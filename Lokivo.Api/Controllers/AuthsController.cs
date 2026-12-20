@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Lokivo.Api.Controllers
 {
     [ApiController]
+    [Route("api/auth")]
     public class AuthsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -19,7 +20,7 @@ namespace Lokivo.Api.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("api/auth/register")]
+        [HttpPost("register")]
         [ProducesResponseType(typeof(Guid), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -37,7 +38,7 @@ namespace Lokivo.Api.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("api/auth/login")]
+        [HttpPost("login")]
         [ProducesResponseType(typeof(LoginResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -53,7 +54,7 @@ namespace Lokivo.Api.Controllers
         }
 
         [Authorize]
-        [HttpGet("api/auth/me")]
+        [HttpGet("me")]
         [ProducesResponseType(typeof(CurrentUserResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetCurrentUser(

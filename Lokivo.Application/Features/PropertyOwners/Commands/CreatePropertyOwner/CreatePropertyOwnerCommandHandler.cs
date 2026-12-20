@@ -1,4 +1,4 @@
-﻿using Lokivo.Application.Abstractions;
+using Lokivo.Application.Abstractions;
 using Lokivo.Application.Exceptions;
 using Lokivo.Domain.Entities;
 using Lokivo.Domain.Enums;
@@ -8,46 +8,33 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Lokivo.Application.Features.PropertyOwners.Commands
+namespace Lokivo.Application.Features.PropertyOwners.Commands.CreatePropertyOwner
 {
     internal class CreatePropertyOwnerCommandHandler : IRequestHandler<CreatePropertyOwnerCommand, Guid>
     {
         private readonly ILokivoDbContext _context;
-        private readonly IIdentityService _service;
+        private readonly IIdentityService _identityService;
 
         public CreatePropertyOwnerCommandHandler(ILokivoDbContext context, IIdentityService service)
         {
             _context = context;
-            _service = service;
+            _identityService = service;
         }
 
         public async Task<Guid> Handle(CreatePropertyOwnerCommand request, CancellationToken cancellationToken)
         {
-           await _context.BeginTransactionAsync(cancellationToken);
-
-            var user = await _service.GetCurrentUserAsync();
-
-            var organizationMembership = await _context.OrganizationMemberships
-                .Include(o => o.Organization)
-            .SingleAsync(o => o.UserId == user.Id, cancellationToken);
-
-
-            if (organizationMembership.Role is not (OrganizationRole.Administrator or OrganizationRole.Employee))
-                {
-                throw new ForbiddenException("Nie masz uprawnień do wykonania tej akcji");
-                }
-
-
-            if (organizationMembership.Organization.ManagementModel == Domain.Enums.ManagementModel.OwnProperties)
-            {
-                throw new ForbiddenException("Organiyacja nie może dodawać właścicieli nieruchomości");
-            }
            
-                var exists = await _context.PropertyOwners
-                .AnyAsync(p => p.ContactEmail == request.ContactEmail && organizationMembership.OrganizationId == organizationMembership.OrganizationId, cancellationToken);
 
+            var user = await _identityService.GetCurrentUserAsync();
+            var organization = await _identityService.GetOrganizationAsync(user.Id, cancellationToken);
+            if (organization == null || (request.OrganizationId.HasValue && request.OrganizationId != organization.Id))
+                throw new ForbiddenException("Brak dostępu do organizacji.");
 
-            
+            if (organization.ManagementModel == ManagementModel.OwnProperties)
+                throw new ForbiddenException("Organizacja zarządza wyłącznie własnymi nieruchomościami.");
+            var exists = await _context.PropertyOwners
+                .AnyAsync(p => p.ContactEmail == request.ContactEmail &&
+                    p.OrganizationId == organization.Id && p.IsActive, cancellationToken);
             if (exists)
             {
                 throw new ConflictException("W systemie istnieje już osoba z tym adresem E-mail");
@@ -56,7 +43,7 @@ namespace Lokivo.Application.Features.PropertyOwners.Commands
 
             var newPropertyOwner = new PropertyOwner
             {
-                OrganizationId = organizationMembership.OrganizationId,
+                OrganizationId = organization.Id,
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 ContactEmail = request.ContactEmail,
@@ -88,3 +75,5 @@ namespace Lokivo.Application.Features.PropertyOwners.Commands
         }
     }
 }
+
+

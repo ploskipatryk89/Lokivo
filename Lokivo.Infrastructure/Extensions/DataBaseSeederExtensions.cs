@@ -1,4 +1,4 @@
-﻿using Lokivo.Infrastructure.Identity;
+using Lokivo.Infrastructure.Identity;
 using Lokivo.Infrastructure.Persistence.Seeders;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;

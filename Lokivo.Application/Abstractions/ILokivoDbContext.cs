@@ -1,4 +1,4 @@
-﻿using Lokivo.Domain.Entities;
+using Lokivo.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using System;
@@ -11,7 +11,6 @@ namespace Lokivo.Application.Abstractions
     public interface ILokivoDbContext
     {
         DbSet<Organization> Organizations { get; }
-        DbSet<OrganizationMembership> OrganizationMemberships { get; }
 
         DbSet<UiText> UiTexts { get; }
         DbSet<Employee> Employees { get; }
